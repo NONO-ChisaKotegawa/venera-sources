@@ -1,0 +1,37 @@
+name: validate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      # 1) 索引字段 / key / 版本一致性 + 每个 js 的 node --check
+      - name: Validate sources
+        run: node scripts/validate.mjs
+
+      # 2) 顺手刷新 jsDelivr 缓存（失败不影响结果）
+      - name: Purge jsDelivr cache
+        if: github.event_name == 'push'
+        continue-on-error: true
+        run: |
+          node -e "
+          const fs=require('fs');
+          const files=['index.json', ...JSON.parse(fs.readFileSync('index.json','utf8')).map(x=>x.fileName)];
+          console.log(files.join('\n'));
+          fs.writeFileSync('purge-list.txt', files.join('\n'));
+          "
+          while read -r f; do
+            echo "purge: $f"
+            curl -fsS "https://purge.jsdelivr.net/gh/${GITHUB_REPOSITORY}@main/$f" || true
+          done < purge-list.txt

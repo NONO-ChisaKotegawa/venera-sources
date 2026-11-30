@@ -1,0 +1,107 @@
+[
+  {
+    "name": "漫畫狗",
+    "fileName": "dogemanga.js",
+    "key": "dogemanga",
+    "version": "1.1.0",
+    "description": "漫畫狗 dogemanga.com"
+  },
+  {
+    "name": "瓜子漫画",
+    "fileName": "guazimanhua.js",
+    "key": "guazimanhua",
+    "version": "1.0.0",
+    "description": "瓜子漫画 www.guazimanhua.com"
+  },
+  {
+    "name": "花火漫画",
+    "fileName": "hanabi.js",
+    "key": "hanabi",
+    "version": "1.0.0",
+    "description": "花火漫画 web.hanabimanga.com"
+  },
+  {
+    "name": "嗨皮漫画",
+    "fileName": "hipmh.js",
+    "key": "hipmh",
+    "version": "1.0.0",
+    "description": "嗨皮漫画 m.hipmh.com"
+  },
+  {
+    "name": "爱看漫",
+    "fileName": "ikmmh.js",
+    "key": "ikmmh",
+    "version": "1.0.9",
+    "description": "爱看漫 ymcdnyfqdapp.ikmmh.com"
+  },
+  {
+    "name": "六漫画",
+    "fileName": "liumanhua.js",
+    "key": "liumanhua",
+    "version": "1.1.0",
+    "description": "六漫画 m.liumanhua.com（WebView 登录）"
+  },
+  {
+    "name": "漫画社",
+    "fileName": "manhuashe311.js",
+    "key": "manhuashe311",
+    "version": "1.2.0",
+    "description": "漫画社 www.311s.com（WebView 登录）"
+  },
+  {
+    "name": "漫蛙漫画",
+    "fileName": "manwame.js",
+    "key": "manwame",
+    "version": "1.0.0",
+    "description": "漫蛙漫画 manwame.com（正文暂不支持）"
+  },
+  {
+    "name": "漫画1234",
+    "fileName": "mh1234.js",
+    "key": "mh1234",
+    "version": "2.0.0",
+    "description": "漫画1234 m.wmh1234.com"
+  },
+  {
+    "name": "漫画160",
+    "fileName": "mh160.js",
+    "key": "mh160",
+    "version": "1.2.0",
+    "description": "漫画160 m.mh160mh.com"
+  },
+  {
+    "name": "妙趣漫画",
+    "fileName": "miaoqumh.js",
+    "key": "miaoqumh",
+    "version": "1.0.0",
+    "description": "妙趣漫画 m.miaoqumh.org"
+  },
+  {
+    "name": "奇漫屋",
+    "fileName": "qimanwu.js",
+    "key": "qimanwu",
+    "version": "1.0.0",
+    "description": "奇漫屋 m.qimanwu.app"
+  },
+  {
+    "name": "W漫画",
+    "fileName": "wmanhua.js",
+    "key": "wmanhua",
+    "version": "1.0.0",
+    "description": "W漫画 www.wmanhua.com"
+  },
+  {
+    "name": "Yaimer",
+    "fileName": "yaimer.js",
+    "key": "yaimer",
+    "version": "1.0.0",
+    "description": "Yaimer bx.yaimer.com"
+  },
+  {
+    "name": "YY漫画",
+    "fileName": "yymanhua.js",
+    "key": "yymanhua",
+    "version": "1.0.0",
+    "description": "YY漫画 yymanhua.com"
+  }
+]
