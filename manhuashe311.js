@@ -6,7 +6,7 @@
 class ManHuaShe extends ComicSource {
     name = "漫画社"
     key = "manhuashe311"
-    version = "1.2.0"
+    version = "1.2.1"
     minAppVersion = "1.6.0"
     url = ""
 
@@ -192,6 +192,15 @@ class ManHuaShe extends ComicSource {
             })
             doc.dispose()
             return info
+        },
+
+        // 图床有防盗链：不带 Referer 会返回 HTML 占位页（表现为 Invalid image data）
+        onImageLoad: (url, comicId, epId) => {
+            return { headers: { "Referer": this.base + "/", "User-Agent": this.headers["User-Agent"] } }
+        },
+
+        onThumbnailLoad: (url) => {
+            return { headers: { "Referer": this.base + "/", "User-Agent": this.headers["User-Agent"] } }
         },
 
         loadEp: async (comicId, epId) => {

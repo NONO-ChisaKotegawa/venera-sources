@@ -45,7 +45,7 @@
     "name": "漫画社",
     "fileName": "manhuashe311.js",
     "key": "manhuashe311",
-    "version": "1.2.0",
+    "version": "1.2.1",
     "description": "漫画社 www.311s.com（WebView 登录）"
   },
   {
@@ -101,7 +101,7 @@
     "name": "YY漫画",
     "fileName": "yymanhua.js",
     "key": "yymanhua",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "description": "YY漫画 yymanhua.com"
   }
 ]

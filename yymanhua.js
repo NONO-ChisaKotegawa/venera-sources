@@ -6,7 +6,7 @@
 class YyManHua extends ComicSource {
     name = "YY漫画"
     key = "yymanhua"
-    version = "1.0.0"
+    version = "1.0.1"
     minAppVersion = "1.6.0"
     url = ""
 
@@ -143,6 +143,15 @@ class YyManHua extends ComicSource {
             })
             doc.dispose()
             return info
+        },
+
+        // 图床有防盗链：不带 Referer 直接 403
+        onImageLoad: (url, comicId, epId) => {
+            return { headers: { "Referer": this.base + "/", "User-Agent": this.headers["User-Agent"] } }
+        },
+
+        onThumbnailLoad: (url) => {
+            return { headers: { "Referer": this.base + "/", "User-Agent": this.headers["User-Agent"] } }
         },
 
         loadEp: async (comicId, epId) => {
