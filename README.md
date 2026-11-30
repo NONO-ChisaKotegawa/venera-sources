@@ -27,7 +27,7 @@ https://cdn.jsdelivr.net/gh/<你的用户名>/<仓库名>@main/index.json
 | 爱看漫 | `ikmmh.js` | 1.0.9 | 爱看漫 ymcdnyfqdapp.ikmmh.com |
 | 六漫画 | `liumanhua.js` | 1.1.0 | 六漫画 m.liumanhua.com（WebView 登录） |
 | 漫画社 | `manhuashe311.js` | 1.2.0 | 漫画社 www.311s.com（WebView 登录） |
-| 漫蛙漫画 | `manwame.js` | 1.0.0 | 漫蛙漫画 manwame.com（正文暂不支持） |
+| 漫蛙漫画 | `manwame.js` | 2.0.0 | 漫蛙漫画 多镜像 manwa*.cc（图片 AES-256 解密） |
 | 漫画1234 | `mh1234.js` | 2.0.0 | 漫画1234 m.wmh1234.com |
 | 漫画160 | `mh160.js` | 1.2.0 | 漫画160 m.mh160mh.com |
 | 妙趣漫画 | `miaoqumh.js` | 1.0.0 | 妙趣漫画 m.miaoqumh.org |

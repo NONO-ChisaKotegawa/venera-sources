@@ -52,8 +52,8 @@
     "name": "漫蛙漫画",
     "fileName": "manwame.js",
     "key": "manwame",
-    "version": "1.0.0",
-    "description": "漫蛙漫画 manwame.com（正文暂不支持）"
+    "version": "2.0.0",
+    "description": "漫蛙漫画 多镜像 manwa*.cc（图片 AES-256 解密）"
   },
   {
     "name": "漫画1234",
