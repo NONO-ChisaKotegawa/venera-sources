@@ -8,12 +8,15 @@
 class DogeManga extends ComicSource {
     name = "漫畫狗"
     key = "dogemanga"
-    version = "1.1.0"
+    version = "1.2.0"
     minAppVersion = "1.6.0"
     url = ""
 
     base = "https://dogemanga.com"
     pageSize = 24
+
+    // id -> 标题，用于条目 503 时按标题找同作品
+    _titles = {}
 
     headers = {
         "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36",
@@ -22,16 +25,26 @@ class DogeManga extends ComicSource {
         "Accept": "application/json, text/javascript, */*; q=0.01",
     }
 
-    async getHtml(url) {
-        // 站点偶发 503，重试一次
+    async sleep(ms) {
+        return new Promise((resolve) => {
+            setTimeout(resolve, ms)
+        })
+    }
+
+    async getHtml(url, tries) {
+        // 站点会偶发 503（Cloudflare 限速 + 部分条目自身渲染失败），多试几次并留间隔
         let last = 0
-        for (let i = 0; i < 2; i++) {
+        let n = tries || 3
+        for (let i = 0; i < n; i++) {
             let res = await Network.get(url, this.headers)
             last = res.status
             if (res.status === 200) return res.body
             if (res.status < 500) break
+            if (i + 1 < n) await this.sleep(400 * (i + 1))
         }
-        throw `HTTP ${last}: ${url}`
+        let err = new Error(`HTTP ${last}: ${url}`)
+        err.status = last
+        throw err
     }
 
     parseList(html) {
@@ -55,14 +68,42 @@ class DogeManga extends ComicSource {
             if (!t && !img) continue
             seen[id] = true
 
+            let title = t ? t.text.trim() : (img ? (img.attributes["alt"] || "") : "")
+            this._titles[id] = title
             comics.push(new Comic({
                 id: id,
-                title: t ? t.text.trim() : (img ? (img.attributes["alt"] || "") : ""),
+                title: title,
                 cover: this.base + "/images/manga-thumbnails/" + id + ".jpg",
             }))
         }
         doc.dispose()
         return comics
+    }
+
+    // 按标题搜索，尝试其它同作品条目（排除自身），返回第一个能打开的
+    async findUsableEntry(badId, title) {
+        let body = ""
+        try {
+            body = await this.getHtml(`${this.base}/_search?q=${encodeURIComponent(title)}`)
+        } catch (e) {
+            return null
+        }
+        let data = JSON.parse(body)
+        let cards = this.parseList((data.manga_cards || []).join(""))
+
+        let tried = 0
+        for (let c of cards) {
+            if (c.id === badId) continue
+            if (tried >= 4) break
+            tried++
+            try {
+                let html = await this.getHtml(`${this.base}/m/${c.id}?l=en`, 1)
+                return { id: c.id, html: html }
+            } catch (e) {
+                await this.sleep(300)
+            }
+        }
+        return null
     }
 
     // /_search 系列接口：返回 { manga_cards: [html...], next: url|null }
@@ -137,7 +178,26 @@ class DogeManga extends ComicSource {
 
     comic = {
         loadInfo: async (id) => {
-            let html = await this.getHtml(`${this.base}/m/${id}?l=en`)
+            let html = ""
+            try {
+                html = await this.getHtml(`${this.base}/m/${id}?l=en`)
+            } catch (e) {
+                // 站点上同一部作品常有简/繁两个条目，其中一个会稳定 503，换另一个
+                let title = this._titles[id] || ""
+                if (title) {
+                    let alt = await this.findUsableEntry(id, title)
+                    if (alt) {
+                        id = alt.id
+                        html = alt.html
+                    }
+                }
+                if (!html) {
+                    let tip = title
+                        ? `该作品当前条目异常（HTTP ${e.status || "503"}），且未找到可用的同名条目`
+                        : `该作品当前条目异常（HTTP ${e.status || "503"}）。请从列表重新进入，或换其他源阅读`
+                    throw new Error(tip)
+                }
+            }
             let doc = new HtmlDocument(html)
 
             let card = doc.querySelector(".site-main-content > .site-card")

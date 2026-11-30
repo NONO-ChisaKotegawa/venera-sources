@@ -3,8 +3,8 @@
     "name": "漫畫狗",
     "fileName": "dogemanga.js",
     "key": "dogemanga",
-    "version": "1.1.0",
-    "description": "漫畫狗 dogemanga.com"
+    "version": "1.2.0",
+    "description": "漫畫狗 dogemanga.com（503 时自动切同作品另一条目）"
   },
   {
     "name": "瓜子漫画",
