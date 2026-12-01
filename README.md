@@ -42,10 +42,7 @@ https://cdn.jsdelivr.net/gh/NONO-ChisaKotegawa/venera-sources@main/index.json
 
 ## 文档
 
-| 文档 | 内容 |
-|---|---|
-| [新手发布步骤](docs/新手发布步骤.md) | 零基础上传到 GitHub 的完整流程（含报错处理） |
-| [发布与维护指南](docs/发布指南.md) | 仓库结构、提交规范、日常维护、排错速查 |
+[发布与维护指南](docs/发布与维护指南.md)：上传流程、订阅、日常改源、提交规范、校验与排错速查。
 
 ## 更新机制
 
