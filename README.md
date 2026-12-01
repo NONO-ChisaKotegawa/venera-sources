@@ -11,13 +11,13 @@
 在 Venera 中打开 **漫画源 → 右上角 + → 从网络导入**，填入：
 
 ```
-https://raw.githubusercontent.com/<用户名>/<仓库名>/main/index.json
+https://raw.githubusercontent.com/NONO-ChisaKotegawa/venera-sources/main/index.json
 ```
 
 国内推荐 jsDelivr：
 
 ```
-https://cdn.jsdelivr.net/gh/<用户名>/<仓库名>@main/index.json
+https://cdn.jsdelivr.net/gh/NONO-ChisaKotegawa/venera-sources@main/index.json
 ```
 
 ## 源列表
@@ -48,7 +48,7 @@ https://cdn.jsdelivr.net/gh/<用户名>/<仓库名>@main/index.json
 4. 推送后在 App 里「检查更新」。
 
 > jsDelivr 有约 12 小时缓存。需要立刻生效可访问
-> `https://purge.jsdelivr.net/gh/<用户名>/<仓库名>@main/index.json`，CI 在 push 时也会自动 purge。
+> `https://purge.jsdelivr.net/gh/NONO-ChisaKotegawa/venera-sources@main/index.json`，CI 在 push 时也会自动 purge。
 
 ## 仓库结构
 
