@@ -6,7 +6,7 @@
 class MiaoQu extends ComicSource {
     name = "妙趣漫画"
     key = "miaoqumh"
-    version = "1.0.0"
+    version = "1.0.1"
     minAppVersion = "1.6.0"
     url = ""
 
@@ -249,7 +249,10 @@ class MiaoQu extends ComicSource {
 
         loadEp: async (comicId, epId) => {
             let html = await this.getHtml(`${this.base}/${epId}.html`)
-            return { images: this.decryptImages(html) }
+            let images = this.decryptImages(html)
+            // 空列表直接进阅读器会触发 App 的 clamp 崩溃（Invalid argument(s): 1），这里先拦住
+            if (!images || images.length === 0) throw "未解析到章节图片（该话可能需登录、已下架或站点改版）"
+            return { images: images }
         },
     }
 
