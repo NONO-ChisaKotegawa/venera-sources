@@ -103,5 +103,19 @@
     "key": "yymanhua",
     "version": "1.0.1",
     "description": "YY漫画 yymanhua.com"
+  },
+  {
+    "name": "漫画bz",
+    "fileName": "mangabz.js",
+    "key": "mangabz",
+    "version": "1.0.0",
+    "description": "mangabz.com（packer 解包取图）"
+  },
+  {
+    "name": "xmanhua",
+    "fileName": "xmanhua.js",
+    "key": "xmanhua",
+    "version": "1.0.0",
+    "description": "xmanhua.com（与 mangabz 同 CMS）"
   }
 ]

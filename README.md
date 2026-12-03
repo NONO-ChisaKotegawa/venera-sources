@@ -1,6 +1,6 @@
 # Venera 漫画源
 
-自用的 [Venera](https://github.com/venera-app/venera) 漫画源集合，共 15 个，全部为中文站点。
+自用的 [Venera](https://github.com/venera-app/venera) 漫画源集合，共 17 个，全部为中文站点。
 
 - 覆盖国漫 / 日漫 / 港台漫画，含分类、搜索、章节阅读
 - 部分源支持 WebView 登录（解锁登录后可见内容）
@@ -30,6 +30,8 @@ https://cdn.jsdelivr.net/gh/NONO-ChisaKotegawa/venera-sources@main/index.json
 | 六漫画 | `liumanhua.js` | 1.1.1 | 需 WebView 登录 |
 | 嗨皮漫画 | `hipmh.js` | 1.0.0 | 章节图为自定义编码 + 干扰图剔除 |
 | 奇漫屋 | `qimanwu.js` | 1.0.1 | 部分作品图源桶已失效（内容下架） |
+| 漫画bz | `mangabz.js` | 1.0.0 | packer 解包取图 |
+| xmanhua | `xmanhua.js` | 1.0.0 | 与 mangabz 同 CMS |
 | 妙趣漫画 | `miaoqumh.js` | 1.0.1 | — |
 | 漫画1234 | `mh1234.js` | 2.0.0 | 站点迁移至 wmh1234.com 后重写 |
 | 漫画160 | `mh160.js` | 1.2.0 | 图床按章节 id 取模轮换 |
