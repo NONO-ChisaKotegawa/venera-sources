@@ -6,11 +6,37 @@
 class LiuManHua extends ComicSource {
     name = "六漫画"
     key = "liumanhua"
-    version = "1.1.1"
+    version = "1.2.0"
     minAppVersion = "1.6.0"
     url = ""
 
+    // 站点域名会变（当前 m.liumanhua.com 已无 A 记录），可在源设置里覆盖
+    defaultBase = "https://m.liumanhua.com"
     base = "https://m.liumanhua.com"
+
+    settings = {
+        domain: {
+            title: "站点域名（留空用默认）",
+            type: "input",
+            validator: "^$|^https?://[^/]+/?$",
+            default: "",
+        },
+    }
+
+    init() {
+        let d = ""
+        try {
+            d = this.loadSetting("domain") || ""
+        } catch (e) {
+            d = ""
+        }
+        let b = String(d).trim().replace(/\/+$/, "")
+        this.base = b || this.defaultBase
+        if (this.account && this.account.loginWithWebview) {
+            this.account.loginWithWebview.url = this.base + "/user/login"
+        }
+        if (this.account) this.account.registerWebsite = this.base + "/user/login"
+    }
 
     // 登录状态用于解锁付费/金币章节
     account = {
@@ -27,7 +53,7 @@ class LiuManHua extends ComicSource {
             },
         },
         logout: () => {
-            Network.deleteCookies("https://m.liumanhua.com")
+            Network.deleteCookies(this.base)
         },
         registerWebsite: "https://m.liumanhua.com/user/login",
     }
@@ -38,7 +64,12 @@ class LiuManHua extends ComicSource {
     }
 
     async getHtml(url) {
-        let res = await Network.get(url, this.headers)
+        let res
+        try {
+            res = await Network.get(url, this.headers)
+        } catch (e) {
+            throw `无法连接 ${this.base}：${(e && e.message) || e}。该域名可能已失效，请在「源设置 → 站点域名」填入新地址`
+        }
         if (res.status !== 200) throw `HTTP ${res.status}: ${url}`
         return res.body
     }
