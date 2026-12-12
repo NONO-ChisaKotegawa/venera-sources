@@ -35,13 +35,6 @@
     "description": "爱看漫 ymcdnyfqdapp.ikmmh.com"
   },
   {
-    "name": "六漫画",
-    "fileName": "liumanhua.js",
-    "key": "liumanhua",
-    "version": "1.2.0",
-    "description": "六漫画 m.liumanhua.com（域名已失效，可在源设置改域名；WebView 登录）"
-  },
-  {
     "name": "漫画社",
     "fileName": "manhuashe311.js",
     "key": "manhuashe311",
