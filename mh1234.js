@@ -21,7 +21,7 @@ function cleanImageUrl(url) {
 class MH1234 extends ComicSource {
     name = "漫画1234";
     key = "mh1234";
-    version = "2.1.0";
+    version = "2.1.1";
     minAppVersion = "1.5.0";
     url = "https://cdn.jsdelivr.net/gh/venera-app/venera-configs@main/mh1234.js";
 
@@ -33,9 +33,26 @@ class MH1234 extends ComicSource {
     };
 
     async getHtml(url) {
-        let res = await Network.get(url, this.headers);
-        if (res.status !== 200) throw `HTTP ${res.status}: ${url}`;
-        return res.body;
+        // 阅读器域名 reader.hqread.cc 的 TLS 偶发被对端直接断开（UnexpectedEof / tls handshake eof），
+        // 属于瞬时故障，重试即可；另外 5xx 也重试
+        let lastErr = null;
+        for (let attempt = 0; attempt < 3; attempt++) {
+            try {
+                let res = await Network.get(url, this.headers);
+                if (res.status === 200) return res.body;
+                if (res.status < 500) throw `HTTP ${res.status}: ${url}`;
+                lastErr = `HTTP ${res.status}: ${url}`;
+            } catch (e) {
+                let msg = (e && e.message) || String(e);
+                // 4xx 不重试
+                if (/^HTTP 4\d\d/.test(msg)) throw e;
+                lastErr = msg;
+            }
+            if (attempt < 2) {
+                await new Promise((r) => setTimeout(r, 400 * (attempt + 1)));
+            }
+        }
+        throw lastErr || `请求失败: ${url}`;
     }
 
     // 列表卡片：指向 /comic/{id}.html 且带图
