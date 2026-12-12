@@ -28,7 +28,7 @@ https://cdn.jsdelivr.net/gh/NONO-ChisaKotegawa/venera-sources@main/index.json
 | YY漫画 | `yymanhua.js` | 1.0.1 | 图片需 Referer |
 | Yaimer | `yaimer.js` | 1.0.0 | 图片为签名 URL，约 30 分钟过期 |
 | 嗨皮漫画 | `hipmh.js` | 1.1.0 | hid 无 padding 时也能取图 |
-| 漫画1234 | `mh1234.js` | 2.0.0 | 站点迁移至 wmh1234.com 后重写 |
+| 漫画1234 | `mh1234.js` | 2.1.0 | 剥离图片签名，修复 410 |
 | 漫画160 | `mh160.js` | 1.2.0 | 图床按章节 id 取模轮换 |
 | 漫画社 | `manhuashe311.js` | 1.2.1 | 需 WebView 登录 |
 | 漫畫狗 | `dogemanga.js` | 1.2.0 | 条目 503 时自动切换同作品另一简/繁条目 |

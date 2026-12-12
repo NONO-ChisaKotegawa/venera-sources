@@ -7,10 +7,21 @@
  *  - 阅读器里图片在 img[data-src]（带 st/e 签名）
  *  - 搜索参数是 key（不是 keywords）
  */
+// 站点给图片加了 ?st=签名&e=过期时间，过期后返回 410 Gone；
+// 实测去掉查询串后同一路径直接 200，因此统一剥离
+function cleanImageUrl(url) {
+    let u = String(url || "");
+    let i = u.indexOf("?");
+    if (i >= 0) u = u.slice(0, i);
+    i = u.indexOf("#");
+    if (i >= 0) u = u.slice(0, i);
+    return u;
+}
+
 class MH1234 extends ComicSource {
     name = "漫画1234";
     key = "mh1234";
-    version = "2.0.0";
+    version = "2.1.0";
     minAppVersion = "1.5.0";
     url = "https://cdn.jsdelivr.net/gh/venera-app/venera-configs@main/mh1234.js";
 
@@ -188,7 +199,7 @@ class MH1234 extends ComicSource {
                 let out = [];
                 for (let im of imgs) {
                     let u = im.attributes["data-src"] || "";
-                    if (u.indexOf("/images/comic/") >= 0) out.push(u);
+                    if (u.indexOf("/images/comic/") >= 0) out.push(cleanImageUrl(u));
                 }
                 rd.dispose();
                 if (out.length > 0) return { images: out };
@@ -202,7 +213,7 @@ class MH1234 extends ComicSource {
                 let u = im.attributes["data-src"] || "";
                 if (!u) continue;
                 if (u.indexOf("/images/comic/") < 0) continue;
-                images.push(u);
+                images.push(cleanImageUrl(u));
             }
             doc.dispose();
             if (images.length === 0) throw "未解析到章节图片";
@@ -210,7 +221,14 @@ class MH1234 extends ComicSource {
         },
 
         onImageLoad: (url, comicId, epId) => {
-            return { headers: { "Referer": "https://reader.hqread.cc/" } };
+            return {
+                url: cleanImageUrl(url),
+                headers: { "Referer": "https://reader.hqread.cc/" },
+            };
+        },
+
+        onThumbnailLoad: (url) => {
+            return { url: cleanImageUrl(url) };
         },
     };
 }
