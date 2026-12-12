@@ -1,6 +1,6 @@
 # Venera 漫画源
 
-自用的 [Venera](https://github.com/venera-app/venera) 漫画源集合，共 14 个，全部为中文站点。
+自用的 [Venera](https://github.com/venera-app/venera) 漫画源集合，全部为中文站点。
 
 - 覆盖国漫 / 日漫 / 港台漫画，含分类、搜索、章节阅读
 - 部分源支持 WebView 登录（解锁登录后可见内容）
