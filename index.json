@@ -24,8 +24,8 @@
     "name": "嗨皮漫画",
     "fileName": "hipmh.js",
     "key": "hipmh",
-    "version": "1.0.0",
-    "description": "嗨皮漫画 m.hipmh.com"
+    "version": "1.1.0",
+    "description": "嗨皮漫画 m.hipmh.com（修复 hid 无 padding 导致的 404）"
   },
   {
     "name": "爱看漫",

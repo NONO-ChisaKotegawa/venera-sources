@@ -13,7 +13,7 @@
 class XiPiManhua extends ComicSource {
     name = "嗨皮漫画"
     key = "hipmh"
-    version = "1.0.0"
+    version = "1.1.0"
     minAppVersion = "1.6.0"
     url = ""
 
@@ -52,7 +52,12 @@ class XiPiManhua extends ComicSource {
     }
 
     fromBase64Url(text) {
-        let b = text.replace(/-/g, "+").replace(/_/g, "/")
+        let b = String(text).replace(/-/g, "+").replace(/_/g, "/")
+        // 站点的 base64url 不带 = padding，长度可能是 22/23，直接解会报 Invalid length
+        let pad = b.length % 4
+        if (pad === 2) b += "=="
+        else if (pad === 3) b += "="
+        else if (pad === 1) b += "==="
         return Convert.decodeUtf8(Convert.decodeBase64(b))
     }
 
@@ -175,16 +180,29 @@ class XiPiManhua extends ComicSource {
 
         loadEp: async (comicId, epId) => {
             let hid = epId
-            // 章节 hid 是 b64("m:<mid>-c:<cid>")-<suffix>，接口要 b64("c:<cid>")-<suffix>
-            let parts = hid.split("-")
-            let apiHid = hid
-            try {
-                let ids = this.fromBase64Url(parts[0])
-                let chapterPart = ids.split("-").pop()
-                apiHid = this.toBase64Url(chapterPart) + "-" + parts.slice(1).join("-")
-            } catch (e) {
-                // 解不开就按原样尝试
+            // 章节 hid = b64url("m:<mid>-c:<cid>") + "-" + b64url("<mid>:<ver>")
+            // 接口要 b64url("c:<cid>")，带不带后面的 suffix 都能返回
+            // 注意 base64url 字母表本身含 "-"，不能简单 split("-")[0]，要逐个位置试
+            let cid = ""
+            let suffix = ""
+            let pos = hid.indexOf("-")
+            while (pos > 0) {
+                try {
+                    let left = this.fromBase64Url(hid.slice(0, pos))
+                    let m = left.match(/^m:(\d+)-c:(\d+)$/)
+                    if (m) {
+                        cid = m[2]
+                        suffix = hid.slice(pos + 1)
+                        break
+                    }
+                } catch (e) {
+                    // 该切点不是分隔符，继续
+                }
+                pos = hid.indexOf("-", pos + 1)
             }
+            let apiHid = cid
+                ? this.toBase64Url("c:" + cid) + (suffix ? "-" + suffix : "")
+                : hid
 
             let d = await this.getJson(`${this.api}/v2/chapter?hid=${encodeURIComponent(apiHid)}`)
             let images = []
