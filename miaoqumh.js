@@ -6,17 +6,49 @@
 class MiaoQu extends ComicSource {
     name = "妙趣漫画"
     key = "miaoqumh"
-    version = "1.0.1"
+    version = "1.1.0"
     minAppVersion = "1.6.0"
     url = ""
 
+    // 站点域名会变（当前 https://m.miaoqumh.org 已无 A 记录），可在源设置里覆盖
+    defaultBase = "https://m.miaoqumh.org"
     base = "https://m.miaoqumh.org"
+
+    settings = {
+        domain: {
+            title: "站点域名（留空用默认）",
+            type: "input",
+            validator: "^$|^https?://[^/]+/?$",
+            default: "",
+        },
+    }
+
+    init() {
+        let d = ""
+        try {
+            d = this.loadSetting("domain") || ""
+        } catch (e) {
+            d = ""
+        }
+        let b = String(d).trim().replace(/\/+$/, "")
+        this.base = b || this.defaultBase
+    }
 
     headers = {
         "User-Agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1",
     }
 
     async getHtml(url) {
+        try {
+            return await this._getHtml(url)
+        } catch (e) {
+            let m = (e && e.message) || String(e)
+            if (/HTTP \d+/.test(m) || m.indexOf("源站后端异常") >= 0) throw e
+            throw `无法连接 ${this.base}：${m}。该域名可能已失效，请在「源设置 → 站点域名」填入新地址`
+        }
+    }
+
+    async _getHtml(url) {
         let res = await Network.get(url, this.headers)
         if (res.status !== 200) throw `HTTP ${res.status}: ${url}`
         return res.body

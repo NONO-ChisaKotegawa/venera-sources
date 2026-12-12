@@ -66,15 +66,15 @@
     "name": "妙趣漫画",
     "fileName": "miaoqumh.js",
     "key": "miaoqumh",
-    "version": "1.0.1",
-    "description": "妙趣漫画 m.miaoqumh.org"
+    "version": "1.1.0",
+    "description": "妙趣漫画 m.miaoqumh.org（域名已失效，可在源设置改域名）"
   },
   {
     "name": "奇漫屋",
     "fileName": "qimanwu.js",
     "key": "qimanwu",
-    "version": "1.0.1",
-    "description": "奇漫屋 m.qimanwu.app"
+    "version": "1.1.0",
+    "description": "奇漫屋 m.qimanwu.app（域名已失效，可在源设置改域名）"
   },
   {
     "name": "W漫画",

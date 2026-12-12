@@ -5,11 +5,33 @@
 class QiManWu extends ComicSource {
     name = "奇漫屋"
     key = "qimanwu"
-    version = "1.0.1"
+    version = "1.1.0"
     minAppVersion = "1.6.0"
     url = ""
 
+    // 站点域名会变（当前 https://m.qimanwu.app 已无 A 记录），可在源设置里覆盖
+    defaultBase = "https://m.qimanwu.app"
     base = "https://m.qimanwu.app"
+
+    settings = {
+        domain: {
+            title: "站点域名（留空用默认）",
+            type: "input",
+            validator: "^$|^https?://[^/]+/?$",
+            default: "",
+        },
+    }
+
+    init() {
+        let d = ""
+        try {
+            d = this.loadSetting("domain") || ""
+        } catch (e) {
+            d = ""
+        }
+        let b = String(d).trim().replace(/\/+$/, "")
+        this.base = b || this.defaultBase
+    }
 
     headers = {
         "User-Agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1",
@@ -56,6 +78,16 @@ class QiManWu extends ComicSource {
     }
 
     async getHtml(url) {
+        try {
+            return await this._getHtml(url)
+        } catch (e) {
+            let m = (e && e.message) || String(e)
+            if (/HTTP \d+/.test(m) || m.indexOf("源站后端异常") >= 0) throw e
+            throw `无法连接 ${this.base}：${m}。该域名可能已失效，请在「源设置 → 站点域名」填入新地址`
+        }
+    }
+
+    async _getHtml(url) {
         // 站点后端偶发 500（返回自带错误页「页面处理失败」），重试一次
         let lastStatus = 0
         for (let attempt = 0; attempt < 2; attempt++) {
