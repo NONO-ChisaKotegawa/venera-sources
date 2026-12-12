@@ -69,6 +69,11 @@ function assertSiteAccessible(res, url) {
   if (Number(res.status) === 403) {
     throw new Error(`爱看漫反爬校验未通过（403）：${url}`);
   }
+  if (Number(res.status) === 404) {
+    throw new Error(
+      `站点返回 404（页面不存在）：当前入口域名可能已轮换或该路径未开放，请在「源设置 → 站点地址」换成浏览器里能直接打开的地址。地址：${url}`
+    );
+  }
   if (res.status && (Number(res.status) < 200 || Number(res.status) >= 400)) {
     throw new Error(`爱看漫请求失败（HTTP ${res.status}）：${url}`);
   }
@@ -716,7 +721,7 @@ class Ikm extends ComicSource {
   // 基础配置
   name = "爱看漫";
   key = "ikmmh";
-  version = "1.1.0";
+  version = "1.1.1";
   minAppVersion = "1.0.0";
   url = "https://cdn.jsdelivr.net/gh/venera-app/venera-configs@main/ikmmh.js";
   // 常量定义

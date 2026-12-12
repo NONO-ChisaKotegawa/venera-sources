@@ -33,7 +33,7 @@ https://cdn.jsdelivr.net/gh/NONO-ChisaKotegawa/venera-sources@main/index.json
 | 漫画社 | `manhuashe311.js` | 1.2.1 | 需 WebView 登录 |
 | 漫畫狗 | `dogemanga.js` | 1.2.0 | 条目 503 时自动切换同作品另一简/繁条目 |
 | 漫蛙漫画 | `manwame.js` | 2.0.0 | 多镜像自动切换；图片 AES-256 解密 |
-| 爱看漫 | `ikmmh.js` | 1.1.0 | 按 IP 地区封锁时给出明确提示 |
+| 爱看漫 | `ikmmh.js` | 1.1.1 | 按 IP 地区封锁时给出明确提示 |
 | 瓜子漫画 | `guazimanhua.js` | 1.0.0 | — |
 | 花火漫画 | `hanabi.js` | 1.0.0 | 图片为签名 URL，约 30 分钟过期 |
 
