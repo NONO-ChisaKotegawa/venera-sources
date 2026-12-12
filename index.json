@@ -87,8 +87,8 @@
     "name": "W漫画",
     "fileName": "wmanhua.js",
     "key": "wmanhua",
-    "version": "1.0.0",
-    "description": "W漫画 www.wmanhua.com"
+    "version": "1.1.0",
+    "description": "W漫画 www.wmanhua.com（全量章节走 POST /comic/{id}）"
   },
   {
     "name": "Yaimer",

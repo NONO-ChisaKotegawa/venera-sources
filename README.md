@@ -24,7 +24,7 @@ https://cdn.jsdelivr.net/gh/NONO-ChisaKotegawa/venera-sources@main/index.json
 
 | 名称 | 文件 | 版本 | 备注 |
 |---|---|---|---|
-| W漫画 | `wmanhua.js` | 1.0.0 | — |
+| W漫画 | `wmanhua.js` | 1.1.0 | 全量章节走接口，不再只有最新 12 话 |
 | YY漫画 | `yymanhua.js` | 1.0.1 | 图片需 Referer |
 | Yaimer | `yaimer.js` | 1.0.0 | 图片为签名 URL，约 30 分钟过期 |
 | 六漫画 | `liumanhua.js` | 1.1.1 | 需 WebView 登录 |

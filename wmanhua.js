@@ -5,7 +5,7 @@
 class WManHua extends ComicSource {
     name = "W漫画"
     key = "wmanhua"
-    version = "1.0.0"
+    version = "1.1.0"
     minAppVersion = "1.6.0"
     url = ""
 
@@ -174,17 +174,45 @@ class WManHua extends ComicSource {
             }
             if (tagList.length > 0) tags["题材"] = tagList
 
-            // 章节：页面为倒序，转正序
-            let arr = []
-            for (let a of doc.querySelectorAll("#chaptersList a, .chapters a")) {
-                let href = a.attributes["href"] || ""
-                let m = href.match(/\/chapter\/(\d+)-(\d+)\.html/)
-                if (!m) continue
-                arr.push([m[2], a.text.trim() || m[2]])
-            }
+            // 章节：详情页只渲染最新 12 话，全量要 POST /comic/{id}
             let chapters = {}
-            for (let i = arr.length - 1; i >= 0; i--) {
-                chapters[arr[i][0]] = arr[i][1]
+            let full = []
+            try {
+                let res = await Network.post(
+                    `${this.base}/comic/${id}`,
+                    Object.assign({}, this.headers, {
+                        "X-Requested-With": "XMLHttpRequest",
+                        "Referer": `${this.base}/comic/${id}.html`,
+                        "Accept": "application/json, text/plain, */*",
+                    }),
+                    ""
+                )
+                if (res.status === 200) {
+                    let data = JSON.parse(res.body)
+                    full = (data && data.data && data.data.chapters) || []
+                }
+            } catch (e) {
+                full = []
+            }
+
+            if (full.length > 0) {
+                // 接口按 chapterNum 升序返回，直接按序展示
+                full.forEach((c) => {
+                    if (!c || c.id === undefined) return
+                    chapters[String(c.id)] = c.chapterName || String(c.id)
+                })
+            } else {
+                // 兜底：页面上的 12 条（倒序 → 正序）
+                let arr = []
+                for (let a of doc.querySelectorAll("#chaptersList a, .chapters a")) {
+                    let href = a.attributes["href"] || ""
+                    let m = href.match(/\/chapter\/(\d+)-(\d+)\.html/)
+                    if (!m) continue
+                    arr.push([m[2], a.text.trim() || m[2]])
+                }
+                for (let i = arr.length - 1; i >= 0; i--) {
+                    chapters[arr[i][0]] = arr[i][1]
+                }
             }
 
             let info = new ComicDetails({
