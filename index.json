@@ -17,8 +17,8 @@
     "name": "花火漫画",
     "fileName": "hanabi.js",
     "key": "hanabi",
-    "version": "1.0.0",
-    "description": "花火漫画 web.hanabimanga.com"
+    "version": "1.1.0",
+    "description": "花火漫画 web.hanabimanga.com（站内搜索为前端渲染，仅榜单匹配）"
   },
   {
     "name": "嗨皮漫画",
@@ -59,8 +59,8 @@
     "name": "漫画160",
     "fileName": "mh160.js",
     "key": "mh160",
-    "version": "1.2.0",
-    "description": "漫画160 m.mh160mh.com"
+    "version": "1.3.0",
+    "description": "漫画160 m.mh160mh.com（站内无搜索，扫描榜单匹配）"
   },
   {
     "name": "W漫画",
@@ -73,8 +73,8 @@
     "name": "Yaimer",
     "fileName": "yaimer.js",
     "key": "yaimer",
-    "version": "1.0.0",
-    "description": "Yaimer bx.yaimer.com"
+    "version": "1.1.0",
+    "description": "Yaimer bx.yaimer.com（限流重试）"
   },
   {
     "name": "YY漫画",

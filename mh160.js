@@ -8,7 +8,7 @@
 class ManHua160 extends ComicSource {
     name = "漫画160"
     key = "mh160"
-    version = "1.2.0"
+    version = "1.3.0"
     minAppVersion = "1.6.0"
     url = ""
 
@@ -226,17 +226,28 @@ class ManHua160 extends ComicSource {
             if (!kw || page > 1) return { comics: [], maxPage: 1 }
 
             let found = []
-            let urls = [this.base + "/kanmanhua/zaixian_recent.html", this.base + "/"]
+            // 该站没有站内搜索接口，只能扫列表页再按标题过滤
+            let urls = [
+                this.base + "/kanmanhua/zaixian_hit.html",
+                this.base + "/kanmanhua/zaixian_recent.html",
+                this.base + "/kanmanhua/html/fenlei.html",
+                this.base + "/",
+            ]
+            let scanned = 0
             for (let u of urls) {
                 try {
                     let list = this.parseList(await this.getHtml(u))
                     for (let c of list) {
+                        scanned++
                         if ((c.title || "").toLowerCase().indexOf(kw) >= 0) found.push(c)
                     }
                 } catch (e) {
                     // 忽略单个页面失败
                 }
                 if (found.length >= 20) break
+            }
+            if (found.length === 0) {
+                throw `漫画160 没有站内搜索功能，脚本只能匹配首页/榜单作品；已扫描 ${scanned} 部，未找到「${keyword}」。可到「分类」里按题材查找，或用其他源搜同一部作品。`
             }
             return { comics: found, maxPage: 1 }
         },

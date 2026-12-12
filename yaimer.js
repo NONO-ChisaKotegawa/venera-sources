@@ -10,7 +10,7 @@
 class Yaimer extends ComicSource {
     name = "Yaimer"
     key = "yaimer"
-    version = "1.0.0"
+    version = "1.1.0"
     minAppVersion = "1.6.0"
     url = ""
 
@@ -33,11 +33,29 @@ class Yaimer extends ComicSource {
     }
 
     async postJson(url, body) {
-        let res = await Network.post(url, this.headers, JSON.stringify(body))
-        if (res.status !== 200) throw `HTTP ${res.status}: ${url}`
-        let data = JSON.parse(res.body)
-        if (data.code !== 1000 && data.code !== 200) throw data.message || "接口返回异常"
-        return data.data
+        // 站点会返回「系统繁忙，请稍后再试」这类限流提示，重试即可
+        let lastMsg = ""
+        for (let attempt = 0; attempt < 3; attempt++) {
+            let res
+            try {
+                res = await Network.post(url, this.headers, JSON.stringify(body))
+            } catch (e) {
+                lastMsg = (e && e.message) || String(e)
+                if (attempt < 2) await new Promise((r) => setTimeout(r, 500 * (attempt + 1)))
+                continue
+            }
+            if (res.status !== 200) {
+                lastMsg = `HTTP ${res.status}: ${url}`
+                if (res.status < 500) break
+            } else {
+                let data = JSON.parse(res.body)
+                if (data.code === 1000 || data.code === 200) return data.data
+                lastMsg = data.message || "接口返回异常"
+                if (!/繁忙|稍后|频繁|限流/.test(lastMsg)) break
+            }
+            if (attempt < 2) await new Promise((r) => setTimeout(r, 500 * (attempt + 1)))
+        }
+        throw lastMsg || "接口返回异常"
     }
 
     toComic(r) {

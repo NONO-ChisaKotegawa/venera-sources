@@ -8,7 +8,7 @@
 class HanabiManga extends ComicSource {
     name = "花火漫画"
     key = "hanabi"
-    version = "1.0.0"
+    version = "1.1.0"
     minAppVersion = "1.6.0"
     url = ""
 
@@ -108,15 +108,18 @@ class HanabiManga extends ComicSource {
 
             let found = []
             let seen = {}
+            // 站点搜索页是纯客户端渲染，拿不到结果，只能扫榜单页再按标题过滤
             let urls = [
                 `${this.base}${this.lang}/ranking/hot`,
                 `${this.base}${this.lang}/ranking/new`,
                 `${this.base}${this.lang}`,
             ]
+            let scanned = 0
             for (let u of urls) {
                 try {
                     let list = this.parseList(await this.getHtml(u))
                     for (let c of list) {
+                        scanned++
                         if (seen[c.id]) continue
                         if ((c.title || "").toLowerCase().indexOf(kw) >= 0) {
                             seen[c.id] = true
@@ -126,6 +129,9 @@ class HanabiManga extends ComicSource {
                 } catch (e) {
                     // 忽略单个页面失败
                 }
+            }
+            if (found.length === 0) {
+                throw `花火漫画 的站内搜索是纯前端渲染，脚本取不到结果；只能匹配首页与榜单作品（已扫 ${scanned} 部，未找到「${keyword}」）。可到「分类」里按题材浏览。`
             }
             return { comics: found, maxPage: 1 }
         },
