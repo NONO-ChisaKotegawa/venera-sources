@@ -55,12 +55,15 @@ async function validatorPost(url, headers, body) {
 
 function assertSiteAccessible(res, url) {
   const body = String(res.body || "");
+  // 站点会按 IP 做地区封锁：英文 "the region has been denied" / 中文 "当前区域禁止访问"
   if (
     Number(res.status) === 403 &&
-    /the\s+region\s+has\s+been\s+denied/i.test(body)
+    (/the\s+region\s+has\s+been\s+denied/i.test(body) || /区域禁止访问|地区(禁止|限制)|region\s*(is\s*)?(denied|blocked)/i.test(body))
   ) {
+    const ipMatch = body.match(/Connection:\s*([0-9a-fA-F.:]+)/i);
+    const ip = ipMatch ? `（站点看到的出口 IP：${ipMatch[1]}）` : "";
     throw new Error(
-      `爱看漫拒绝了当前地区的访问（403）。请在漫画源设置中填写本机可直接访问的官方域名；Cookie 或 User-Agent 无法解除地区封锁。地址：${url}`
+      `爱看漫按 IP 拒绝了当前地区的访问（403）${ip}。这不是脚本或 Cookie 的问题：请关闭代理/换一个节点，或用「源设置 → 站点地址」填一个本机能直接打开的域名。地址：${url}`
     );
   }
   if (Number(res.status) === 403) {
@@ -713,7 +716,7 @@ class Ikm extends ComicSource {
   // 基础配置
   name = "爱看漫";
   key = "ikmmh";
-  version = "1.0.9";
+  version = "1.1.0";
   minAppVersion = "1.0.0";
   url = "https://cdn.jsdelivr.net/gh/venera-app/venera-configs@main/ikmmh.js";
   // 常量定义
